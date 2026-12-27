@@ -37,3 +37,6 @@ struct Point {
   friend ostream& operator<<(ostream& os, P p) {
     return os << "(" << p.x << "," << p.y << ")"; }
 };
+
+template<class P>
+int sideOf(P s, P e, P p) { return sgn(s.cross(e, p)); }
