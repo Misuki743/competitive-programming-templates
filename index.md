@@ -15,7 +15,7 @@ data:
     - icon: ':warning:'
       path: acted_monoid/add_sum.cpp
       title: acted_monoid/add_sum.cpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: acted_monoid/affine_sum.cpp
       title: acted_monoid/affine_sum.cpp
     - icon: ':warning:'
@@ -75,7 +75,7 @@ data:
       title: default/bits/stdc++.h
   - name: default
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: default/t.cpp
       title: default/t.cpp
     - icon: ':warning:'
@@ -644,7 +644,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: segtree/lazy_segment_tree.cpp
       title: segtree/lazy_segment_tree.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: segtree/persistent_lazy_segment_tree.cpp
       title: segtree/persistent_lazy_segment_tree.cpp
     - icon: ':heavy_check_mark:'
@@ -1028,7 +1028,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/mytest_tree_diameter.test.cpp
       title: test/mytest_tree_diameter.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/persistent_range_affine_range_sum.test.cpp
       title: test/persistent_range_affine_range_sum.test.cpp
     - icon: ':heavy_check_mark:'

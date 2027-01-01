@@ -62,9 +62,9 @@ data:
   - test/pow_of_formal_power_series_sparse.test.cpp
   - test/log_of_formal_power_series_sparse.test.cpp
   - test/sqrt_of_formal_power_series.test.cpp
+  - test/sqrt_of_formal_power_series_sparse.test.cpp
   - test/inv_of_formal_power_series_sparse.test.cpp
   - test/exp_of_formal_power_series_sparse.test.cpp
-  - test/sqrt_of_formal_power_series_sparse.test.cpp
 documentation_of: numtheory/sqrt_mod.cpp
 layout: document
 redirect_from:

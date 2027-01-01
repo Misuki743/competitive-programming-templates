@@ -3,12 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/persistent_range_affine_range_sum.test.cpp
     title: test/persistent_range_affine_range_sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 1 \"segtree/persistent_lazy_segment_tree.cpp\"\ntemplate<class\
@@ -81,7 +81,7 @@ data:
   path: segtree/persistent_lazy_segment_tree.cpp
   requiredBy: []
   timestamp: '2027-01-01 18:08:31+08:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/persistent_range_affine_range_sum.test.cpp
 documentation_of: segtree/persistent_lazy_segment_tree.cpp

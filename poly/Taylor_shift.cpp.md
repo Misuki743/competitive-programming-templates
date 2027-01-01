@@ -36,8 +36,8 @@ data:
   timestamp: '2026-09-03 22:17:13+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/prefix_sum_of_polynomial.test.cpp
   - test/polynomial_taylor_shift.test.cpp
+  - test/prefix_sum_of_polynomial.test.cpp
 documentation_of: poly/Taylor_shift.cpp
 layout: document
 redirect_from:

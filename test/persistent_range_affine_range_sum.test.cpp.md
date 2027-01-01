@@ -1,20 +1,23 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: acted_monoid/affine_sum.cpp
     title: acted_monoid/affine_sum.cpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: default/t.cpp
     title: default/t.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
+    path: modint/Montgomery_modint.cpp
+    title: modint/Montgomery_modint.cpp
+  - icon: ':heavy_check_mark:'
     path: segtree/persistent_lazy_segment_tree.cpp
     title: segtree/persistent_lazy_segment_tree.cpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/persistent_range_affine_range_sum
@@ -179,7 +182,39 @@ data:
     \ b[0], a[1] + b[1]}; }\n  using T = array<U, 2>;\n  static T Tid() { return T{1,\
     \ 0}; }\n  static T Top(const T &a, const T &b) { return T{a[0] * b[0], a[1] *\
     \ b[0] + b[1]}; }\n  static M act(const M &a, const T &b) { return {a[0] * b[0]\
-    \ + a[1] * b[1], a[1]}; }\n};\n#line 6 \"test/persistent_range_affine_range_sum.test.cpp\"\
+    \ + a[1] * b[1], a[1]}; }\n};\n#line 1 \"modint/Montgomery_modint.cpp\"\n//reference:\
+    \ https://github.com/NyaanNyaan/library/blob/master/modint/montgomery-modint.hpp#L10\n\
+    //note: mod should be an odd prime less than 2^30.\n\ntemplate<uint32_t mod>\n\
+    struct Montgomery_modint {\n  using mint = Montgomery_modint;\n  using i32 = int32_t;\n\
+    \  using u32 = uint32_t;\n  using u64 = uint64_t;\n\n  static constexpr u32 get_r()\
+    \ {\n    u32 res = 1, base = mod;\n    for(i32 i = 0; i < 31; i++)\n      res\
+    \ *= base, base *= base;\n    return -res;\n  }\n\n  static constexpr u32 get_mod()\
+    \ {\n    return mod;\n  }\n\n  static constexpr u32 n2 = -u64(mod) % mod; //2^64\
+    \ % mod\n  static constexpr u32 r = get_r(); //-P^{-1} % 2^32\n\n  u32 a;\n\n\
+    \  static u32 reduce(const u64 &b) {\n    return (b + u64(u32(b) * r) * mod) >>\
+    \ 32;\n  }\n\n  static u32 transform(const u64 &b) {\n    return reduce(u64(b)\
+    \ * n2);\n  }\n\n  Montgomery_modint() : a(0) {}\n  Montgomery_modint(const int64_t\
+    \ &b) \n    : a(transform(b % mod + mod)) {}\n\n  mint pow(u64 k) const {\n  \
+    \  mint res(1), base(*this);\n    while(k) {\n      if (k & 1) \n        res *=\
+    \ base;\n      base *= base, k >>= 1;\n    }\n    return res;\n  }\n\n  mint inverse()\
+    \ const { return (*this).pow(mod - 2); }\n\n  u32 get() const {\n    u32 res =\
+    \ reduce(a);\n    return res >= mod ? res - mod : res;\n  }\n\n  mint& operator+=(const\
+    \ mint &b) {\n    if (i32(a += b.a - 2 * mod) < 0) a += 2 * mod;\n    return *this;\n\
+    \  }\n\n  mint& operator-=(const mint &b) {\n    if (i32(a -= b.a) < 0) a += 2\
+    \ * mod;\n    return *this;\n  }\n\n  mint& operator*=(const mint &b) {\n    a\
+    \ = reduce(u64(a) * b.a);\n    return *this;\n  }\n\n  mint& operator/=(const\
+    \ mint &b) {\n    a = reduce(u64(a) * b.inverse().a);\n    return *this;\n  }\n\
+    \n  mint operator-() { return mint() - mint(*this); }\n  bool operator==(mint\
+    \ b) const {\n    return (a >= mod ? a - mod : a) == (b.a >= mod ? b.a - mod :\
+    \ b.a);\n  }\n  bool operator!=(mint b) const {\n    return (a >= mod ? a - mod\
+    \ : a) != (b.a >= mod ? b.a - mod : b.a);\n  }\n\n  friend mint operator+(mint\
+    \ c, mint d) { return c += d; }\n  friend mint operator-(mint c, mint d) { return\
+    \ c -= d; }\n  friend mint operator*(mint c, mint d) { return c *= d; }\n  friend\
+    \ mint operator/(mint c, mint d) { return c /= d; }\n\n  friend ostream& operator<<(ostream&\
+    \ os, const mint& b) {\n    return os << b.get();\n  }\n  friend istream& operator>>(istream&\
+    \ is, mint& b) {\n    int64_t val;\n    is >> val;\n    b = mint(val);\n    return\
+    \ is;\n  }\n};\n\n//using mint = Montgomery_modint<1'000'000'007>;\nusing mint\
+    \ = Montgomery_modint<998'244'353>;\n#line 7 \"test/persistent_range_affine_range_sum.test.cpp\"\
     \n\nusing AM = affine_sum<mint>;\nusing segtree = persistent_lazy_segment_tree<AM::M,\
     \ AM::Mid, AM::Mop, AM::T, AM::Tid, AM::Top, AM::act>;\n\nint main() {\n  ios::sync_with_stdio(false),\
     \ cin.tie(NULL);\n\n  int n, q; cin >> n >> q;\n  vc<AM::M> init(n);\n  for(int\
@@ -193,27 +228,28 @@ data:
     \ r)[0] << '\\n';\n    }\n  }\n\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/persistent_range_affine_range_sum\"\
     \n\n#include \"../default/t.cpp\"\n#include \"../segtree/persistent_lazy_segment_tree.cpp\"\
-    \n#include \"../acted_monoid/affine_sum.cpp\"\n\nusing AM = affine_sum<mint>;\n\
-    using segtree = persistent_lazy_segment_tree<AM::M, AM::Mid, AM::Mop, AM::T, AM::Tid,\
-    \ AM::Top, AM::act>;\n\nint main() {\n  ios::sync_with_stdio(false), cin.tie(NULL);\n\
-    \n  int n, q; cin >> n >> q;\n  vc<AM::M> init(n);\n  for(int i = 0; i < n; i++)\
-    \ {\n    mint x; cin >> x;\n    init[i] = {x, 1};\n  }\n\n  segtree st(1 << 23);\n\
-    \  vi rt;\n  rt.eb(st.build(init));\n\n  while(q--) {\n    int op, k; cin >> op\
-    \ >> k;\n    rt.eb(rt[k + 1]);\n    if (op == 0) {\n      int l, r, b, c; cin\
-    \ >> l >> r >> b >> c;\n      st.modify(rt.back(), 0, n, l, r, AM::T{b, c});\n\
-    \    } else if (op == 1) {\n      int s, l, r; cin >> s >> l >> r;\n      st.paste(rt[s\
-    \ + 1], rt.back(), 0, n, l, r);\n    } else {\n      int l, r; cin >> l >> r;\n\
-    \      cout << st.query(rt[k + 1], 0, n, l, r)[0] << '\\n';\n    }\n  }\n\n  return\
-    \ 0;\n}\n"
+    \n#include \"../acted_monoid/affine_sum.cpp\"\n#include \"../modint/Montgomery_modint.cpp\"\
+    \n\nusing AM = affine_sum<mint>;\nusing segtree = persistent_lazy_segment_tree<AM::M,\
+    \ AM::Mid, AM::Mop, AM::T, AM::Tid, AM::Top, AM::act>;\n\nint main() {\n  ios::sync_with_stdio(false),\
+    \ cin.tie(NULL);\n\n  int n, q; cin >> n >> q;\n  vc<AM::M> init(n);\n  for(int\
+    \ i = 0; i < n; i++) {\n    mint x; cin >> x;\n    init[i] = {x, 1};\n  }\n\n\
+    \  segtree st(1 << 23);\n  vi rt;\n  rt.eb(st.build(init));\n\n  while(q--) {\n\
+    \    int op, k; cin >> op >> k;\n    rt.eb(rt[k + 1]);\n    if (op == 0) {\n \
+    \     int l, r, b, c; cin >> l >> r >> b >> c;\n      st.modify(rt.back(), 0,\
+    \ n, l, r, AM::T{b, c});\n    } else if (op == 1) {\n      int s, l, r; cin >>\
+    \ s >> l >> r;\n      st.paste(rt[s + 1], rt.back(), 0, n, l, r);\n    } else\
+    \ {\n      int l, r; cin >> l >> r;\n      cout << st.query(rt[k + 1], 0, n, l,\
+    \ r)[0] << '\\n';\n    }\n  }\n\n  return 0;\n}\n"
   dependsOn:
   - default/t.cpp
   - segtree/persistent_lazy_segment_tree.cpp
   - acted_monoid/affine_sum.cpp
+  - modint/Montgomery_modint.cpp
   isVerificationFile: true
   path: test/persistent_range_affine_range_sum.test.cpp
   requiredBy: []
-  timestamp: '2027-01-01 18:08:31+08:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2027-01-01 18:11:55+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/persistent_range_affine_range_sum.test.cpp
 layout: document
