@@ -91,6 +91,7 @@
 "test/mytest_sieve_of_Eratosthenes.test.cpp": "2026-09-03 13:42:04 +0800",
 "test/mytest_tree.test.cpp": "2026-09-03 11:20:30 +0800",
 "test/mytest_tree_diameter.test.cpp": "2026-09-03 11:20:30 +0800",
+"test/persistent_range_affine_range_sum.test.cpp": "2027-01-01 18:11:55 +0800",
 "test/persistent_unionfind.test.cpp": "2026-09-03 11:20:30 +0800",
 "test/point_add_range_sum.test.cpp": "2026-09-03 11:20:30 +0800",
 "test/point_add_rectangle_sum.test.cpp": "2026-09-03 11:20:30 +0800",
