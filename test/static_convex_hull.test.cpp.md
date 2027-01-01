@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: default/t.cpp
     title: default/t.cpp
   - icon: ':heavy_check_mark:'
@@ -165,7 +165,8 @@ data:
     \ { return perp().unit(); }\n  // returns point rotated 'a' radians ccw around\
     \ the origin\n  P rotate(double a) const {\n    return P(x*cos(a)-y*sin(a),x*sin(a)+y*cos(a));\
     \ }\n  friend ostream& operator<<(ostream& os, P p) {\n    return os << \"(\"\
-    \ << p.x << \",\" << p.y << \")\"; }\n};\n#line 1 \"geometry/convex_hull.cpp\"\
+    \ << p.x << \",\" << p.y << \")\"; }\n};\n\ntemplate<class P>\nint sideOf(P s,\
+    \ P e, P p) { return sgn(s.cross(e, p)); }\n#line 1 \"geometry/convex_hull.cpp\"\
     \n//soucre: KACTL\n//Returns a vector of the points of the convex hull in counter-clockwise\
     \ order.\ntypedef Point<ll> P;\nvector<P> convexHull(vector<P> pts) {\n  if (sz(pts)\
     \ <= 1) return pts;\n  sort(all(pts));\n  vector<P> h(sz(pts)+1);\n  int s = 0,\
@@ -193,7 +194,7 @@ data:
   isVerificationFile: true
   path: test/static_convex_hull.test.cpp
   requiredBy: []
-  timestamp: '2026-09-03 11:20:30+08:00'
+  timestamp: '2026-12-27 23:43:10+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/static_convex_hull.test.cpp

@@ -62,8 +62,8 @@ data:
   timestamp: '2026-09-18 22:45:18+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/eulerian_trail_undirected.test.cpp
   - test/eulerian_trail_directed.test.cpp
+  - test/eulerian_trail_undirected.test.cpp
 documentation_of: graph/misc/eulerian_trail.cpp
 layout: document
 redirect_from:

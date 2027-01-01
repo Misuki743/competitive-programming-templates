@@ -10,10 +10,10 @@ data:
     links: []
   bundledCode: "#line 1 \"new_poly/FPS.cpp\"\nnamespace FPS {\n  \n  template<class\
     \ T>\n  vc<T>& operator+=(vc<T> &a, const vc<T> b) {\n    if (size(a) < size(b))\
-    \ a.resize(size(b), 0);\n    for(int i = 0; i < ssize(a); i++)\n      a[i] +=\
+    \ a.resize(size(b), 0);\n    for(int i = 0; i < ssize(b); i++)\n      a[i] +=\
     \ b[i];\n    return a;\n  }\n\n  template<class T>\n  vc<T>& operator-=(vc<T>\
     \ &a, const vc<T> b) {\n    if (size(a) < size(b)) a.resize(size(b), 0);\n   \
-    \ for(int i = 0; i < ssize(a); i++)\n      a[i] -= b[i];\n    return a;\n  }\n\
+    \ for(int i = 0; i < ssize(b); i++)\n      a[i] -= b[i];\n    return a;\n  }\n\
     \n  template<class Mint>\n  vc<Mint>& operator*=(vc<Mint> &a, const vc<Mint> b)\
     \ {\n    return a = convolution(a, b);\n  }\n  \n  template<class T>\n  vc<T>&\
     \ operator+=(vc<T> &a, const T b) {\n    for(int i = 0; i < ssize(a); i++)\n \
@@ -63,9 +63,9 @@ data:
     \    return dc(0, ssize(fs), dc);\n  }\n}\n\nusing namespace FPS;\n"
   code: "namespace FPS {\n  \n  template<class T>\n  vc<T>& operator+=(vc<T> &a, const\
     \ vc<T> b) {\n    if (size(a) < size(b)) a.resize(size(b), 0);\n    for(int i\
-    \ = 0; i < ssize(a); i++)\n      a[i] += b[i];\n    return a;\n  }\n\n  template<class\
+    \ = 0; i < ssize(b); i++)\n      a[i] += b[i];\n    return a;\n  }\n\n  template<class\
     \ T>\n  vc<T>& operator-=(vc<T> &a, const vc<T> b) {\n    if (size(a) < size(b))\
-    \ a.resize(size(b), 0);\n    for(int i = 0; i < ssize(a); i++)\n      a[i] -=\
+    \ a.resize(size(b), 0);\n    for(int i = 0; i < ssize(b); i++)\n      a[i] -=\
     \ b[i];\n    return a;\n  }\n\n  template<class Mint>\n  vc<Mint>& operator*=(vc<Mint>\
     \ &a, const vc<Mint> b) {\n    return a = convolution(a, b);\n  }\n  \n  template<class\
     \ T>\n  vc<T>& operator+=(vc<T> &a, const T b) {\n    for(int i = 0; i < ssize(a);\
@@ -118,7 +118,7 @@ data:
   isVerificationFile: false
   path: new_poly/FPS.cpp
   requiredBy: []
-  timestamp: '2026-09-24 17:47:59+08:00'
+  timestamp: '2026-11-02 00:52:29+08:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: new_poly/FPS.cpp

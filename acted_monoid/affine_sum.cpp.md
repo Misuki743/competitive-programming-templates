@@ -6,6 +6,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/dynamic_sequence_range_affine_range_sum.test.cpp
     title: test/dynamic_sequence_range_affine_range_sum.test.cpp
+  - icon: ':x:'
+    path: test/persistent_range_affine_range_sum.test.cpp
+    title: test/persistent_range_affine_range_sum.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/queue_operate_all_composite.test.cpp
     title: test/queue_operate_all_composite.test.cpp
@@ -18,9 +21,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/vertex_set_path_composite.test.cpp
     title: test/vertex_set_path_composite.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links: []
   bundledCode: "#line 1 \"acted_monoid/affine_sum.cpp\"\ntemplate<class U>\nstruct\
@@ -41,13 +44,14 @@ data:
   path: acted_monoid/affine_sum.cpp
   requiredBy: []
   timestamp: '2026-06-07 00:25:21+08:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - test/queue_operate_all_composite.test.cpp
   - test/dynamic_sequence_range_affine_range_sum.test.cpp
   - test/vertex_set_path_composite.test.cpp
   - test/range_set_range_composite.test.cpp
+  - test/queue_operate_all_composite.test.cpp
   - test/range_affine_range_sum.test.cpp
+  - test/persistent_range_affine_range_sum.test.cpp
 documentation_of: acted_monoid/affine_sum.cpp
 layout: document
 redirect_from:

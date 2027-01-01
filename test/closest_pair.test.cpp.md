@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: default/t.cpp
     title: default/t.cpp
   - icon: ':heavy_check_mark:'
@@ -165,7 +165,8 @@ data:
     \ { return perp().unit(); }\n  // returns point rotated 'a' radians ccw around\
     \ the origin\n  P rotate(double a) const {\n    return P(x*cos(a)-y*sin(a),x*sin(a)+y*cos(a));\
     \ }\n  friend ostream& operator<<(ostream& os, P p) {\n    return os << \"(\"\
-    \ << p.x << \",\" << p.y << \")\"; }\n};\n#line 1 \"geometry/closest_pair.cpp\"\
+    \ << p.x << \",\" << p.y << \")\"; }\n};\n\ntemplate<class P>\nint sideOf(P s,\
+    \ P e, P p) { return sgn(s.cross(e, p)); }\n#line 1 \"geometry/closest_pair.cpp\"\
     \n//source: KACTL\n\ntypedef Point<ll> P;\npair<P, P> closest(vector<P> v) {\n\
     \  assert(sz(v) > 1);\n  set<P> S;\n  sort(all(v), [](P a, P b) { return a.y <\
     \ b.y; });\n  pair<ll, pair<P, P>> ret{LLONG_MAX, {P(), P()}};\n  int j = 0;\n\
@@ -195,7 +196,7 @@ data:
   isVerificationFile: true
   path: test/closest_pair.test.cpp
   requiredBy: []
-  timestamp: '2026-09-03 11:20:30+08:00'
+  timestamp: '2026-12-27 23:43:10+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/closest_pair.test.cpp

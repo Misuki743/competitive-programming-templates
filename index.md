@@ -15,7 +15,7 @@ data:
     - icon: ':warning:'
       path: acted_monoid/add_sum.cpp
       title: acted_monoid/add_sum.cpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: acted_monoid/affine_sum.cpp
       title: acted_monoid/affine_sum.cpp
     - icon: ':warning:'
@@ -75,7 +75,7 @@ data:
       title: default/bits/stdc++.h
   - name: default
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: default/t.cpp
       title: default/t.cpp
     - icon: ':warning:'
@@ -238,8 +238,14 @@ data:
       path: geometry/dynamic_hull.cpp
       title: geometry/dynamic_hull.cpp
     - icon: ':warning:'
+      path: geometry/hull_tangent.cpp
+      title: geometry/hull_tangent.cpp
+    - icon: ':warning:'
       path: geometry/in_hull.cpp
       title: geometry/in_hull.cpp
+    - icon: ':warning:'
+      path: geometry/interval_halving.cpp
+      title: geometry/interval_halving.cpp
     - icon: ':warning:'
       path: geometry/line.cpp
       title: geometry/line.cpp
@@ -252,6 +258,14 @@ data:
     - icon: ':heavy_check_mark:'
       path: geometry/point.cpp
       title: geometry/point.cpp
+    - icon: ':warning:'
+      path: geometry/rotating_calipers.cpp
+      title: geometry/rotating_calipers.cpp
+  - name: graph
+    pages:
+    - icon: ':warning:'
+      path: graph/chordal_graph_recognition.cpp
+      title: graph/chordal_graph_recognition.cpp
   - name: graph/connectivity
     pages:
     - icon: ':heavy_check_mark:'
@@ -390,6 +404,9 @@ data:
     - icon: ':warning:'
       path: linalg/det_poly.cpp
       title: linalg/det_poly.cpp
+    - icon: ':warning:'
+      path: linalg/general_maximum_matching.cpp
+      title: linalg/general_maximum_matching.cpp
     - icon: ':heavy_check_mark:'
       path: linalg/matrix_mint.cpp
       title: linalg/matrix_mint.cpp
@@ -627,6 +644,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: segtree/lazy_segment_tree.cpp
       title: segtree/lazy_segment_tree.cpp
+    - icon: ':x:'
+      path: segtree/persistent_lazy_segment_tree.cpp
+      title: segtree/persistent_lazy_segment_tree.cpp
     - icon: ':heavy_check_mark:'
       path: segtree/persistent_segment_tree.cpp
       title: segtree/persistent_segment_tree.cpp
@@ -673,6 +693,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: string/longest_common_substring.cpp
       title: string/longest_common_substring.cpp
+    - icon: ':warning:'
+      path: string/min_rotation.cpp
+      title: string/min_rotation.cpp
     - icon: ':heavy_check_mark:'
       path: string/palindromic_tree.cpp
       title: string/palindromic_tree.cpp
@@ -1005,6 +1028,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/mytest_tree_diameter.test.cpp
       title: test/mytest_tree_diameter.test.cpp
+    - icon: ':x:'
+      path: test/persistent_range_affine_range_sum.test.cpp
+      title: test/persistent_range_affine_range_sum.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/persistent_unionfind.test.cpp
       title: test/persistent_unionfind.test.cpp

@@ -127,8 +127,8 @@ data:
   timestamp: '2026-09-26 13:58:48+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/convolution_2.test.cpp
   - test/convolution_1e9+7_2.test.cpp
+  - test/convolution_2.test.cpp
 documentation_of: new_poly/NTT.cpp
 layout: document
 redirect_from:

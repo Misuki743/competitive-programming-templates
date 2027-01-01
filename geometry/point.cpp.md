@@ -34,7 +34,8 @@ data:
     \ { return perp().unit(); }\n  // returns point rotated 'a' radians ccw around\
     \ the origin\n  P rotate(double a) const {\n    return P(x*cos(a)-y*sin(a),x*sin(a)+y*cos(a));\
     \ }\n  friend ostream& operator<<(ostream& os, P p) {\n    return os << \"(\"\
-    \ << p.x << \",\" << p.y << \")\"; }\n};\n"
+    \ << p.x << \",\" << p.y << \")\"; }\n};\n\ntemplate<class P>\nint sideOf(P s,\
+    \ P e, P p) { return sgn(s.cross(e, p)); }\n"
   code: "//source: KACTL\n/**\n * Author: Ulf Lundstrom\n * Date: 2009-02-26\n * License:\
     \ CC0\n * Source: My head with inspiration from tinyKACTL\n * Description: Class\
     \ to handle points in the plane.\n *  T can be e.g. double or long long. (Avoid\
@@ -54,12 +55,13 @@ data:
     \ { return perp().unit(); }\n  // returns point rotated 'a' radians ccw around\
     \ the origin\n  P rotate(double a) const {\n    return P(x*cos(a)-y*sin(a),x*sin(a)+y*cos(a));\
     \ }\n  friend ostream& operator<<(ostream& os, P p) {\n    return os << \"(\"\
-    \ << p.x << \",\" << p.y << \")\"; }\n};\n"
+    \ << p.x << \",\" << p.y << \")\"; }\n};\n\ntemplate<class P>\nint sideOf(P s,\
+    \ P e, P p) { return sgn(s.cross(e, p)); }\n"
   dependsOn: []
   isVerificationFile: false
   path: geometry/point.cpp
   requiredBy: []
-  timestamp: '2026-03-22 16:32:23+08:00'
+  timestamp: '2026-12-27 23:43:10+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/static_convex_hull.test.cpp
