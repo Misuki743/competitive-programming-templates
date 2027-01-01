@@ -3,6 +3,7 @@
 #include "../default/t.cpp"
 #include "../segtree/persistent_lazy_segment_tree.cpp"
 #include "../acted_monoid/affine_sum.cpp"
+#include "../modint/Montgomery_modint.cpp"
 
 using AM = affine_sum<mint>;
 using segtree = persistent_lazy_segment_tree<AM::M, AM::Mid, AM::Mop, AM::T, AM::Tid, AM::Top, AM::act>;
